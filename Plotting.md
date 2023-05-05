@@ -1,0 +1,1 @@
+Here you find everything around plotting using gretl in combination with gnuplot.
