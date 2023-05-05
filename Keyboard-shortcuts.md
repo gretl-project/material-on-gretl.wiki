@@ -1,0 +1,1 @@
+The gretl editor supports various keybindings.
