@@ -22,3 +22,12 @@
 
 
 ![BasicGridLabels](https://user-images.githubusercontent.com/114074441/237029463-655a3450-8b45-4035-9782-4618c42a9504.png)
+
+## Several Scatter plots 
+
+`open greene7_8.gdt` 
+
+`scatters  2 3 4 5 6 7 8 9 10; 1`
+
+![MultiplotScatter](https://github.com/gretl-project/material-on-gretl/assets/114074441/b8dc3797-b183-4b8e-b48d-13d655d299e7)
+
