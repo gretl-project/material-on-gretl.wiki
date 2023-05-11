@@ -25,7 +25,9 @@
 
 ## Several Scatter plots 
 
-`open greene7_8.gdt` 
+`open greene7_8.gdt`
+
+`# the dependent variable in the x axis `
 
 `scatters  2 3 4 5 6 7 8 9 10; 1`
 
