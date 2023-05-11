@@ -3,6 +3,7 @@ Here you find everything around plotting using gretl in combination with gnuplot
 # Two density plots in a single graph
 To produce a kernel density plot drawing the density for two variables, you may use the following example which produces the shown plot.
 
+![](https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/double_density_plot.png)
 
 
 ```hansl
