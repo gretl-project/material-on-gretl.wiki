@@ -38,3 +38,26 @@ double_density(IAU, dum)
 open mroz87.gdt --quiet
 double_density(WA, LFP)
 ```
+
+# Set linewidth and dashed lines
+
+Gnuplot offers the way to set both the linewidth as well as different types of dashes globally by a single command, respectively.
+
+Here is the gretl `plot` command block where two literals were added to a simple line plot.
+
+```hansl
+set verbose off
+open denmark --quiet
+list L = log(dataset)
+
+plot L
+    options with-lines time-series
+    literal set termoption lw 2        # set linewidth globally
+    # set dashtype for each series
+    literal set for [i=1:8] linetype i dashtype i
+end plot --output=display
+```
+
+This produces the following graph.
+
+![](https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/set_linewidth_and_dash_types_globally.png)
