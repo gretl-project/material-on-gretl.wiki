@@ -25,11 +25,13 @@
 
 ## Several Scatter plots 
 
-`open greene7_8.gdt`
+```hansl
+open greene7_8.gdt
 
-`# the dependent variable in the x axis `
+# the dependent variable in the x axis 
 
-`scatters  2 3 4 5 6 7 8 9 10; 1`
+scatters  2 3 4 5 6 7 8 9 10; 1
+```
 
 ![MultiplotScatter](https://github.com/gretl-project/material-on-gretl/assets/114074441/b8dc3797-b183-4b8e-b48d-13d655d299e7)
 
