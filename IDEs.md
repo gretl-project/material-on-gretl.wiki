@@ -1,6 +1,6 @@
 # Sublime editor
 
-For the Sublime editor there exists the following package written by github-user @atecon:
+Gretl has a built-in editor as you know. However, some of may like a proper IDE. For the Sublime editor there exists the following package written by github-user github.com/atecon:
 
 https://packagecontrol.io/packages/Hansl-Gretl-Language
 
