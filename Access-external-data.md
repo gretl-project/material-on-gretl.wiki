@@ -1,0 +1,1 @@
+Here we present ways on how to access external data via gretl.
