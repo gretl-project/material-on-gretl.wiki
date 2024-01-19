@@ -1,3 +1,6 @@
+This section, shows some examples on how to handle datasets.
+
+
 # Create an artificial dataset
 
 ## Cross-sectional dataset
