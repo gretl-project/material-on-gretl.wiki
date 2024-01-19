@@ -41,8 +41,33 @@ Returns the output:
 3     1.993476
 ```
 
+## Add markers to a dataset
+By means of the [`markers`](https://gretl.sourceforge.net/gretl-help/cmdref.html#markers) command one attach labels to rows indices. These also will be shown for some plots. The example involves a discrete series `y` with three distinct values. We link three string values, stored in a string array `S, to the series by means of the `markers` command.
 
-# Create binary dummies
+```
+nulldata 4
+series y = {1, 2, 3, 1}
+series x = normal()
+
+strings S = defarray("Berlin", "Munich", "Hamburg", "Potsdam")
+markers --from-array=S
+
+print y x -o
+```
+
+This yields:
+```
+                   y            x
+
+ Berlin            1    -1.385067
+ Munich            2     0.955097
+Hamburg            3     0.500555
+Potsdam            1     1.256609
+```
+
+# Series
+
+## Binary dummies
 Let's open some sample dataset shipped by Gretl and create a binary dummy which takes the value of 1 if series `YEAR` is either 1977 or 1980:
 
 ```
@@ -66,8 +91,42 @@ The output is:
 2:1         1976            0
 ``` 
 
+## String valued series
+In Gretl you can also create a string-valued series. First we assume that we have a series `y` with discrete values 1, 2 and 3. We then create an array for string values, series `series_labels`, with three entries which get attached by means of the `stringify()` function:
 
-# Metadat
+```
+set seed 1234
+nulldata 20
+
+series y = randgen(i, 1, 3)
+setinfo y --description="3 different categories"
+print y --byobs --range=1:5
+
+# Create strings for categories 1, 2 and 3
+strings series_labels = defarray("Low income", "Medium income", "High income")
+
+# Attache strings to categorical series
+help stringify
+stringify(y, series_labels)
+
+print y --byobs --range=1:5
+```
+
+This code returns:
+
+```
+              y
+
+1 Medium income
+2    Low income
+3    Low income
+4    Low income
+5   High income
+``` 
+
+Instead of a string array, the user can also refer to some text-file comprising string values. See the help on the [`stringify()`](https://gretl.sourceforge.net/gretl-help/funcref.html#stringify).
+
+# Metadata
 
 ## Add metadata to series
 A series object in Gretl can include some metadata such as a descriptive labels. One can also set the description which should appear when plotting a series. Here is an example:
@@ -153,7 +212,7 @@ print old new --byobs
 
 Gets you:
 ```
-        Var_alt      Var_neu
+           old          new
 
  1           15            3
  2           13            3
@@ -166,6 +225,3 @@ Gets you:
  9           10            2
 10           14            3
 ```
-
-# String valued series
-In Gretl you can also create a string-valued series.
