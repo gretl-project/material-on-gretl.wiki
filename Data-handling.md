@@ -65,6 +65,45 @@ Hamburg            3     0.500555
 Potsdam            1     1.256609
 ```
 
+# Sample restriction
+Restricting the dataset based on some condition(s) is a frequent task. The [`smpl`](https://gretl.sourceforge.net/gretl-help/cmdref.html#smpl) command can be used for that. A sample dataset is used for illustration. We compute descriptive statistics for some variables:
+
+```
+open abdata.gdt --quiet
+list Y = IND YEAR n   # list of series
+
+# Statistics based on all data
+summary Y --simple
+
+# Restrict the data for years between 1976 and 1978
+smpl YEAR >= 1976 && YEAR <= 1978 --restrict
+summary Y --simple
+
+smpl full  # restore the full sample
+summary Y --simple
+```
+
+This yields:
+```
+                 Mean     Median       S.D.        Min        Max
+IND             5.123      5.000      2.678      1.000      9.000
+YEAR             1980       1980      2.583       1976       1984
+n               1.056     0.8272      1.342     -2.263      4.687
+
+
+                 Mean     Median       S.D.        Min        Max
+IND             5.025      4.000      2.649      1.000      9.000
+YEAR             1977       1977     0.8175       1976       1978
+n               1.185     0.9738      1.346     -2.010      4.609
+
+
+                 Mean     Median       S.D.        Min        Max
+IND             5.123      5.000      2.678      1.000      9.000
+YEAR             1980       1980      2.583       1976       1984
+n               1.056     0.8272      1.342     -2.263      4.687
+```
+
+
 # Series
 
 ## Binary dummies
