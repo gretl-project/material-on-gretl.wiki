@@ -269,6 +269,35 @@ This produces:
 
 
 # Manipulate plots
+
+## Set a grid in the background
+Gnuplot -- the actual drawing engine in Gretl -- allows you to add a grid. Here is an example for a boxplot but it works the same way for other plots:
+
+```
+open mroz87.gdt --quiet
+boxplot FAMINC WE --factorized --output=display { set grid; }
+```
+One can also tweak the grid, for instance the color and linewidth, as described [here](http://gnuplot.info/docs_5.5/loc11414.html).
+
+The following example increase the width of the grid lines to 3 and the color becomes blue:
+
+```
+open mroz87.gdt --quiet
+boxplot FAMINC WE --factorized --output=display { set grid lw 3 lc rgb 'blue'; }
+```
+
+## Add titles and labels
+Adding or changing a title and labels of axis is simple. Here is an example for a boxplot even though it works the same for other built-in types of plots:
+
+```
+open mroz87.gdt --quiet
+
+boxplot FAMINC WE --factorized --output=display \
+{ set title "Some title" font ",15";\
+  set xlabel "Some xlabel" font ",14";\
+  set ylabel "Some ylabel" font ",10";}
+```
+
 ## Set linewidth and dashed lines
 
 Gnuplot offers the way to set both the linewidth as well as different types of dashes globally by a single command, respectively.
