@@ -1,3 +1,33 @@
+# OLS regression
+
+## Estimation
+The following example shows how to run a simple OLS regression and how to store post-estimation information.
+```
+open abdata.csv --quiet
+
+ols ys const n w   #OPTIONAL: --robust
+
+matrix coeff = $coeff  # point estimates
+matrix stderr = $stderr  # std. error
+series uhat = $uhat  # residuals
+series yhat = $yhat  # fitted values
+```
+
+## Specification tests
+The  [`modtest`](https://gretl.sourceforge.net/gretl-help/cmdref.html#modtest) command provides various specification tests which can be conducted after having estimated a model. Another command is `reset` for running Ramsey's RESET test:. Here are examples:
+
+```
+open abdata.csv --quiet
+ols ys const n w
+
+modtest --normality --quiet
+modtest --white --quiet
+reset --squares-only --quiet
+```
+
+## Hypothesis testing
+
+
 # Non-parametric test for differences between variables
 This example illustrates on how to run non-parametric test to test for differences between variables. The example uses simulated series.
 
