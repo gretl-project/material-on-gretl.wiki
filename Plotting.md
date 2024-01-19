@@ -1,14 +1,68 @@
 Here you find everything around plotting using gretl in combination with gnuplot.
 
-# Two density plots in a single graph
+# Boxplot
+
+## Simple example
+For creating a simple boxplot, run the `boxplot` command:
+```
+open mroz87.gdt --quiet
+boxplot FAMINC --output=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/boxplot.png" width="30%" />
+
+
+## Factorized boxplot
+For creating boxplots for each category of some discrete variable, do the following (the example also involves some tweaking):
+```
+open mroz87.gdt --quiet
+boxplot FAMINC WE --factorized --output=display \
+{ set grid;\
+  set title "Foo" font ’,15’;\
+  set xlabel "Ausbildungsjahre" font ’,14’;}
+```
+
+This returns:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/boxplot_factorized.png" width="30%" />
+
+# Correlation matrix
+The `corr` command allows you to create some correlation-matrix plot:
+
+```
+open mroz87.gdt --quiet
+list L = 1..5
+corr L --triangle --plot=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/correl_triangle.png" width="30%" />
+
+
+# Density plot
+
+## Simple example
+Call the `kdplot` command:
+```
+set verbose off
+open mroz87.gdt
+kdplot FAMINC --output=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/kdplot.png" width="30%" />
+
+## Multiple densities in a single graph
 To produce a kernel density plot drawing the density for two variables, you may use the following example which produces the shown plot.
 
-![](https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/double_density_plot.png)
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/double_density_plot.png" width="30%" />
 
 
 ```hansl
-set verbose off
-
 function void double_density(series x, series d)
     /* Plots a double density plot, which compares the densities of two series
     x and d. The function first computes the kernel densities of x and d using
@@ -39,14 +93,189 @@ open mroz87.gdt --quiet
 double_density(WA, LFP)
 ```
 
-# Set linewidth and dashed lines
+# Gridplot
+Since Gretl version 2023c, there is built-in functionality for creating a grid of plots. Here is some illustration:
+
+```
+set verbose off
+open data4-10
+strings MyPlots
+gpbuild MyPlots
+  gnuplot ENROLL CATHOL
+  gnuplot ENROLL INCOME
+  gnuplot ENROLL COLLEGE
+  boxplot INCOME REGION --factorized
+end gpbuild
+gridplot MyPlots --output=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/gridplot.png" width="30%" />
+
+
+# Heatmap
+Gretl has (currently) no built-in support for heatmaps. However, you may want to use the user-contributed package "heatmap". Here is an example of how it works:
+
+First, download the package from the Gretl package server by executing the command (only once necessary):
+
+```
+pkg install heatmap
+```
+
+Here is some elaborated example on how to produce the plot:
+
+```
+include heatmap.gfn  # Load the package
+# help heatmap
+
+# Restrict sample to the first 4 panel units
+smpl $unit < 5 --restrict
+
+# Add information to the plot
+bundle Options = _(title = "Matrix A with contour lines",
+                   quiet = TRUE, xlabel = "Time dimension",
+                   ylabel = "Company")
+
+# Create a suitable matrix from the dataset
+scalar T = $pd
+scalar N = $nobs / $pd
+matrix m = {value}   # cast series as matrix
+matrix M = mshape(m, T, N)’
+heatmap(M, Options)
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/heatmap.png" width="30%" />
+
+
+# Histogram
+
+## Simple histogram
+Use the `freq` command.
+```
+open mroz87.gdt --quiet
+freq FAMINC --plot=display
+```
+
+## Including a fitted Gamma distribution
+Use again the `freq` command and add the option `--gamma` (`--normal` would also be available):
+
+```
+open mroz87.gdt --quiet
+freq FAMINC --gamma --plot=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/freq_gamma.png" width="30%" />
+
+
+# Scatterplot
+
+## Basic plot
+Draw a basic scatter plot:
+
+```
+open mroz87.gdt --quiet
+gnuplot WE log(FAMINC) --output=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/scatterplot.png" width="30%" />
+
+
+## Plot with markers (data labels)
+Assuming that your dataset already includes so called 'markers', do the following:
+
+```
+open mrw.gdt --quiet
+gnuplot gdp60 school --output=display
+```
+
+Then right-click on the appearing plot and select 'all data labels' or touch an observation point which will show the marker for this specific point.
+
+
+## Factorized plot
+Suppose your data comprises different categories. You would like to create a scatter plot between `WE` `log(FAMINC)` and make the relationship visible for discrete value of the dummy variable `CIT`. That's simple! 
+
+The following script also involves tweaking the plot to make it more informative:
+```
+open mroz87.gdt
+gnuplot WE log(FAMINC) CIT --dummy --output=display
+{ set title "Some cool title" font ’,15’;\
+  set linetype 1 lc rgb ’orange’ ps 1;\
+  set linetype 2 lc rgb ’blue’ ps 0.5;\
+  set xtics font ’,15’;\
+  set grid;}
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/scatterplot_factorized.png" width="30%" />
+
+
+## PairPlot package for further options
+There also exists the user-contributed package named "PairPlot". It allows you to create a matrix of scatterplots for each combination of some list of series. Here is an example.
+
+First download the package from the Gretl package server (only once needed):
+
+```
+pkg install PairPlot
+```
+
+Now, we can use the package to create a matrix of factorized scatter plots:
+
+```
+include PairPlot.gfn
+#help PairPlot
+
+open abdata --quiet
+list y = n k
+series factor = IND
+
+# Plotting options
+bundle opts = _(transparency_level = 175,
+                centroid = "median", tics = FALSE,
+                pointsize = 1.5,
+                centroid_pointsize = 3,
+                centroid_linewidth = 3,
+                height = 600,
+                width = 600)
+
+PairPlot(y, factor, opts)
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/pairplot_factorized.png" width="30%" />
+
+
+
+## Matrix of plots
+Suppose you want to plot a list of variables against a single series `WE`. Simply run the following:
+
+```
+open mroz87.gdt
+list Y = WHRS WW HHRS
+scatters WE ; Y --output=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/scatters_matrix.png" width="30%" />
+
+
+# Manipulate plots
+## Set linewidth and dashed lines
 
 Gnuplot offers the way to set both the linewidth as well as different types of dashes globally by a single command, respectively.
 
 Here is the gretl `plot` command block where two literals were added to a simple line plot.
 
 ```hansl
-set verbose off
 open denmark --quiet
 list L = log(dataset)
 
@@ -61,3 +290,7 @@ end plot --output=display
 This produces the following graph.
 
 ![](https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/set_linewidth_and_dash_types_globally.png)
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/set_linewidth_and_dash_types_globally.png" width="50%" />
+
