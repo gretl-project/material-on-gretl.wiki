@@ -26,7 +26,46 @@ reset --squares-only --quiet
 ```
 
 ## Hypothesis testing
+Gretl allows you to test hypothesis in a simple manner.
 
+### `omit` variables
+First you can call the [`omit`](https://gretl.sourceforge.net/gretl-help/cmdref.html#omit) command for testing zero restrictions on coefficients. Here is a simple example for testing the removal of two variables by means of an F-Test:
+
+```
+list X = n w
+ols ys const X
+
+# Test the restriction but do not re-estimate the model
+omit X --test-only
+
+# Test the restriction and re-estimate the model
+omit X
+```
+The output is:
+```
+Test on Model 3:
+
+  Null hypothesis: the regression parameters are zero for the variables
+    n, w
+  Test statistic: F(2, 1028) = 4.43312, p-value 0.0121052
+```
+
+### Set of linear restrictions
+The [`restrict`](https://gretl.sourceforge.net/gretl-help/cmdref.html#restrict)-block command provides a powerful apparatus for testing set of (non-)linear restrictions. Here is an example using the `--quiet` option for avoiding detailed output. You may also try the `--bootstrap` option:
+```
+restrict --quiet # --bootstrap
+    b[w] = 0.005
+    b[n] - b[w] = 0
+end restrict
+```
+This returns:
+```
+Restriction set
+ 1: b[w] = 0.005
+ 2: b[n] - b[w] = 0
+
+Test statistic: F(2, 1028) = 0.224807, with p-value = 0.798709
+```
 
 # Non-parametric test for differences between variables
 This example illustrates on how to run non-parametric test to test for differences between variables. The example uses simulated series.
