@@ -8,6 +8,18 @@ string filename = "PATH + FILENAME.csv"
 open "@filename
 ```
 
+# Store a dataset
+The [`store`](https://gretl.sourceforge.net/gretl-help/cmdref.html#store) command allows you to store a dataset or matrices in various formats. The following example shows on how to store a list of as a csv file:
+```
+nulldata 3
+series y = normal()
+series x = y + 1.6*normal()
+series z = normal()
+
+list Store = y x
+store "PATH+FILENAME.csv" Store  # drop `Store` if you want to store all series
+```
+
 # Open and store matrices
 
 ## Store as mat-file
@@ -15,10 +27,13 @@ Might be useful for storing numeric output in matrix form. See the [`mwrite`](ht
 
 
 ## Store as csv-file
-You can easily store a matrix as a csv file. The advantage is that you can read-in that format easily into Excel or Gretl again. Here is an example on how store a matrix:
+You can easily store a matrix as a csv file. The advantage is that you can read-in that format easily into Excel or Gretl again. Here is an example on how store a matrix for which we added column labels before:
 
 ```
-matrix m = mnormal(3, 2)
+matrix m = mnormal(5, 3)
+cnameset(m, defarray("A", "B", "C"))  # attach column labels
+print m
+
 string filename = "PATH+FILENAME.csv"
 store "@filename" --matrix=m
 ```
@@ -26,7 +41,18 @@ store "@filename" --matrix=m
 This stored matrix in csv format can be opened as a dataset again: 
 ```
 string filename = "PATH+FILENAME.csv"
-open "@filename" --preserve
+open "@filename" --preserve   # the preserve option keeps previously defined variables alive
+print dataset -o
+```
+The output is:
+```
+             A            B            C
+
+1    -1.290321     0.093702     0.162854
+2    -0.706230    -0.136629     0.705183
+3     0.100014    -0.544113    -0.596228
+4    -1.324291    -1.026685     2.003978
+5     0.591764    -0.779717    -0.463718
 ```
 
 # Store textual printout
