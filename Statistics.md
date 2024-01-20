@@ -1,3 +1,88 @@
+# Descriptive statistics
+
+## Basic example
+While there are many statistical functions, the [`summary`](https://gretl.sourceforge.net/gretl-help/cmdref.html#summary) command is a simple way to compute descriptive statistics for a list of series. Here is an example only computing the most basic statistics using the `--simple` option:
+
+```
+open abdata.gdt --quiet
+list Y = IND YEAR n 
+summary Y --simple
+
+# Store the results as a matrix
+summary Y --simple
+matrix stats = $result
+print stats
+```
+
+The output is:
+```
+                 Mean     Median       S.D.        Min        Max
+IND             5.123      5.000      2.678      1.000      9.000
+YEAR             1980       1980      2.583       1976       1984
+n               1.056     0.8272      1.342     -2.263      4.687
+
+stats (3 x 5)
+
+             Mean       Median         S.D.          Min          Max 
+ IND       5.1232       5.0000       2.6781       1.0000       9.0000 
+YEAR       1980.0       1980.0       2.5830       1976.0       1984.0 
+   n       1.0560      0.82724       1.3415      -2.2634       4.6873 
+```
+
+## Grouped statistics
+By means of the `--by=Series` option, you can also compute statistics for each category of some other variable. The following example prints basic statistics for series `n` and `w` for each value of series `IND` (industry ID):
+```
+set verbose off
+open abdata.gdt --quiet
+list Y = n w
+summary Y --by=IND --simple
+```
+The output for the first three industries is:
+```
+IND = 1 (n = 122):
+
+                 Mean     Median       S.D.        Min        Max
+n               1.234      1.095      1.172    -0.5942      4.099
+w               3.186      3.183     0.1511      2.757      3.581
+
+IND = 2 (n = 88):
+
+                 Mean     Median       S.D.        Min        Max
+n               1.039     0.9792      1.387     -2.104      3.223
+w               3.410      3.409     0.1363      2.870      3.812
+
+IND = 3 (n = 89):
+
+                 Mean     Median       S.D.        Min        Max
+n              0.7006     0.4324      1.199     -1.726      3.030
+w               3.287      3.331     0.1640      2.910      3.614
+```
+
+## Aggregation
+The [`aggregate()`](https://gretl.sourceforge.net/gretl-help/funcref.html#aggregate) function is powerful and allows you to aggregate data (like Pivot tables) by means of some aggregation function. Here is a simple example on how to compute the mean values of series `n` and `w` for each unique combination of the discrete series `IND` and `YEAR` (only showing the initial rows)
+```
+open abdata.gdt --quiet
+list Y = n w
+list groupby = IND YEAR
+
+matrix mean_values = aggregate(Y, groupby, "mean")
+printf "\n%12.2f\n", mean_values
+```
+
+The output is:
+```
+         IND        YEAR       count           n           w
+        1.00     1976.00        8.00        0.89        3.12
+        1.00     1977.00       16.00        1.34        3.11
+        1.00     1978.00       17.00        1.37        3.09
+          .
+          .
+          .
+        2.00     1976.00        8.00        1.51        3.58
+        2.00     1977.00       12.00        1.14        3.50
+        2.00     1978.00       12.00        1.13        3.44
+```
+
 # OLS regression
 
 ## Estimation
