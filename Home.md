@@ -8,7 +8,7 @@ You may also check-out the following resources:
 # Rules to add something to the repo
 You can request changes of existing files or adding new stuff to the following markdown-pages.
 
-## Add directly
+## Add content directly
 - Add you example in the markdown format
 - Please briefly explain what the code is supposed to do
 - A code example should be executable directly -- also show which dataset you use to make sure a user can replicate your results.
