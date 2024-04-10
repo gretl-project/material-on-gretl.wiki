@@ -83,6 +83,33 @@ The output is:
         2.00     1978.00       12.00        1.13        3.44
 ```
 
+## Custom aggregate function
+You can also pass your own custom aggregate function to `aggregate()`. The function must return a scalar value. Here is an example for the inter-quartile range:
+
+```
+set verbose off
+
+function scalar	iqr (const series y)
+    /* Compute the interquartile range. */
+    
+    scalar result = quantile(y, 0.75) - quantile(y, 0.25)
+    return result
+end function
+
+open mroz87.gdt --quiet
+matrix result = aggregate(FAMINC, CIT, iqr)
+printf "%12.2f\n", result
+```
+
+which returns the following table
+
+~~~
+       byvar       count        f(x)
+        0.00      269.00     9591.00
+        1.00      484.00    13349.25
+~~~
+
+
 # OLS regression
 
 ## Estimation
