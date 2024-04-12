@@ -132,6 +132,24 @@ open mroz87.gdt --quiet
 double_density(WA, LFP)
 ```
 
+## Empirical density function plot
+By means of the [`ecdf()`](https://gretl.sourceforge.net/gretl-help/funcref.html#ecdf) function, one can draw an empirical density function:
+
+~~~
+open mroz87.gdt --quiet
+matrix m = ecdf(FAMINC)
+
+gnuplot 2 1 --matrix=m --with-lines --fit=none --output=display \
+  { set ylabel "Probability";\
+    set xlabel "Familiy income";\
+    set linetype 1 lw 2;\
+    set grid;}
+~~~
+
+The corresponding plot is:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/ecdfplot.png" width="30%" />
+
 # Correlation matrix
 The [`corr`](https://gretl.sourceforge.net/gretl-help/cmdref.html#corr) command allows you to create a correlation-matrix plot:
 
@@ -239,6 +257,25 @@ scatters WE ; Y --output=display
 This produces:
 
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/scatters_matrix.png" width="30%" />
+
+
+## Categorical scatterplots
+Suppose one of the two variables is categorical. In this case, a scatterplot might still be of interest. Jittering the values a little bit may reveal interesting patterns. This is type of plot is sometimes called "Swarmplot".
+
+Here is an example script:
+
+~~~
+open mroz87.gdt --quiet
+
+gnuplot FAMINC KL6 --fit=none --output=display \
+  { set jitter overlap 0.025;\
+  set title "Family income by number of kids under 6";\
+  set xrange[-1:];}
+~~~
+
+The created plot is:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/scatterplot_jittered.png" width="30%" />
 
 
 # Gridplot
