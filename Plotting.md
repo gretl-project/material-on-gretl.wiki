@@ -1,9 +1,36 @@
 Here you find everything around plotting using gretl in combination with gnuplot.
 
+# Histogram
+
+## Simple histogram
+Use the [`freq`](https://gretl.sourceforge.net/gretl-help/cmdref.html#freq) command.
+
+Here is a simple example:
+
+```
+open mroz87.gdt --quiet
+freq FAMINC --plot=display
+```
+
+## Including a fitted Gamma distribution
+Use again the `freq` command and add the option `--gamma` (`--normal` would also be available):
+
+```
+open mroz87.gdt --quiet
+freq FAMINC --gamma --plot=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/freq_gamma.png" width="30%" />
+
+
+
 # Boxplot
 
 ## Simple example
-For creating a simple boxplot, run the `boxplot` command:
+For creating a simple boxplot, run the [`boxplot`](https://gretl.sourceforge.net/gretl-help/cmdref.html#boxplot) command:
+
 ```
 open mroz87.gdt --quiet
 boxplot FAMINC --output=display
@@ -28,36 +55,48 @@ This returns:
 
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/boxplot_factorized.png" width="30%" />
 
-# Correlation matrix
-The `corr` command allows you to create some correlation-matrix plot:
-
-```
-open mroz87.gdt --quiet
-list L = 1..5
-corr L --triangle --plot=display
-```
-
-This produces:
-
-<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/correl_triangle.png" width="30%" />
-
 
 # Density plot
 
 ## Simple example
-Call the `kdplot` command:
+For a simple plot, you can make use of the [`kdplot`](https://gretl.sourceforge.net/gretl-help/cmdref.html#kdplot) command:
+
 ```
 set verbose off
 open mroz87.gdt
 kdplot FAMINC --output=display
 ```
 
-This produces:
+which produces:
 
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/kdplot.png" width="30%" />
 
-## Multiple densities in a single graph
-To produce a kernel density plot drawing the density for two variables, you may use the following example which produces the shown plot.
+
+## Grouped density plot
+
+### The `fdensity` package
+The user-written package [`fdensity`](https://gretl.sourceforge.net/current_fnfiles/fdensity.gfn) provides a simple interface for creating a grouped (factorized) kernel density plot.
+
+To install the package from the package serve, simply execute in the command line or via script:
+~~~
+pkg install fdensity
+~~~
+
+The following example plots the density for `lwage` for each category of variable `choice`:
+
+~~~
+include fdensity.gfn   # load the package into memory
+open keane.gdt --quiet
+fdensity(lwage, choice)
+~~~
+
+The plot looks as:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/double_density_plot.png" width="30%" />
+
+
+### The manual way to produce such a graph
+To produce a kernel density plot drawing the density for two variables, you may use the following example involving a function which produces the shown plot.
 
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/double_density_plot.png" width="30%" />
 
@@ -93,89 +132,24 @@ open mroz87.gdt --quiet
 double_density(WA, LFP)
 ```
 
-# Gridplot
-Since Gretl version 2023c, there is built-in functionality for creating a grid of plots. Here is some illustration:
-
-```
-set verbose off
-open data4-10
-strings MyPlots
-gpbuild MyPlots
-  gnuplot ENROLL CATHOL
-  gnuplot ENROLL INCOME
-  gnuplot ENROLL COLLEGE
-  boxplot INCOME REGION --factorized
-end gpbuild
-gridplot MyPlots --output=display
-```
-
-This produces:
-
-<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/gridplot.png" width="30%" />
-
-
-# Heatmap
-Gretl has (currently) no built-in support for heatmaps. However, you may want to use the user-contributed package "heatmap". Here is an example of how it works:
-
-First, download the package from the Gretl package server by executing the command (only once necessary):
-
-```
-pkg install heatmap
-```
-
-Here is some elaborated example on how to produce the plot:
-
-```
-include heatmap.gfn  # Load the package
-# help heatmap
-
-# Restrict sample to the first 4 panel units
-smpl $unit < 5 --restrict
-
-# Add information to the plot
-bundle Options = _(title = "Matrix A with contour lines",
-                   quiet = TRUE, xlabel = "Time dimension",
-                   ylabel = "Company")
-
-# Create a suitable matrix from the dataset
-scalar T = $pd
-scalar N = $nobs / $pd
-matrix m = {value}   # cast series as matrix
-matrix M = mshape(m, T, N)’
-heatmap(M, Options)
-```
-
-This produces:
-
-<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/heatmap.png" width="30%" />
-
-
-# Histogram
-
-## Simple histogram
-Use the `freq` command.
-```
-open mroz87.gdt --quiet
-freq FAMINC --plot=display
-```
-
-## Including a fitted Gamma distribution
-Use again the `freq` command and add the option `--gamma` (`--normal` would also be available):
+# Correlation matrix
+The [`corr`](https://gretl.sourceforge.net/gretl-help/cmdref.html#corr) command allows you to create a correlation-matrix plot:
 
 ```
 open mroz87.gdt --quiet
-freq FAMINC --gamma --plot=display
+list L = 1..5
+corr L --triangle --plot=display
 ```
 
 This produces:
 
-<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/freq_gamma.png" width="30%" />
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/correl_triangle.png" width="30%" />
 
 
 # Scatterplot
 
 ## Basic plot
-Draw a basic scatter plot:
+Draw a basic scatter plot by means of the [`gnuplot`](https://gretl.sourceforge.net/gretl-help/cmdref.html#gnuplot) command
 
 ```
 open mroz87.gdt --quiet
@@ -188,7 +162,7 @@ This produces:
 
 
 ## Plot with markers (data labels)
-Assuming that your dataset already includes so called 'markers', do the following:
+Assuming that your dataset already includes so called [`markers`](https://gretl.sourceforge.net/gretl-help/cmdref.html#markers), do the following:
 
 ```
 open mrw.gdt --quiet
@@ -198,7 +172,7 @@ gnuplot gdp60 school --output=display
 Then right-click on the appearing plot and select 'all data labels' or touch an observation point which will show the marker for this specific point.
 
 
-## Factorized plot
+## Factorized scatterplot
 Suppose your data comprises different categories. You would like to create a scatter plot between `WE` `log(FAMINC)` and make the relationship visible for discrete value of the dummy variable `CIT`. That's simple! 
 
 The following script also involves tweaking the plot to make it more informative:
@@ -218,7 +192,7 @@ This produces:
 
 
 ## PairPlot package for further options
-There also exists the user-contributed package named "PairPlot". It allows you to create a matrix of scatterplots for each combination of some list of series. Here is an example.
+There also exists the user-contributed package named [`PairPlot`](https://gretl.sourceforge.net/current_fnfiles/unzipped/PairPlot.gfn). It allows you to create a matrix of scatterplots for each combination of some list of series.
 
 First download the package from the Gretl package server (only once needed):
 
@@ -253,9 +227,8 @@ This produces:
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/pairplot_factorized.png" width="30%" />
 
 
-
-## Matrix of plots
-Suppose you want to plot a list of variables against a single series `WE`. Simply run the following:
+## Matrix of scatterplots
+Suppose you want to plot a list of variables against a single series `WE`. Simply execute the [`scatters`](https://gretl.sourceforge.net/gretl-help/cmdref.html#scatters) command:
 
 ```
 open mroz87.gdt
@@ -268,7 +241,66 @@ This produces:
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/scatters_matrix.png" width="30%" />
 
 
-# Manipulate plots
+# Gridplot
+Since Gretl version 2023c, there is built-in functionality for creating a grid of plots. The relevant commands are [`gpbuild`](https://gretl.sourceforge.net/gretl-help/cmdref.html#gpbuild) and [`gridplot`](https://gretl.sourceforge.net/gretl-help/cmdref.html#gridplot)
+
+Here is some illustration:
+
+```
+set verbose off
+open data4-10
+strings MyPlots
+gpbuild MyPlots
+  gnuplot ENROLL CATHOL
+  gnuplot ENROLL INCOME
+  gnuplot ENROLL COLLEGE
+  boxplot INCOME REGION --factorized
+end gpbuild
+gridplot MyPlots --output=display
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/gridplot.png" width="30%" />
+
+
+# Heatmap
+Gretl has (currently) no built-in support for heatmaps. However, you may want to use the user-contributed package [`heatmap`](https://gretl.sourceforge.net/current_fnfiles/unzipped/heatmap.gfn). Here is an example of how it works:
+
+First, download the package from the Gretl package server by executing the command (only once necessary):
+
+```
+pkg install heatmap
+```
+
+Here is some elaborated example on how to produce the plot:
+
+```
+include heatmap.gfn  # Load the package
+# help heatmap
+
+# Restrict sample to the first 4 panel units
+smpl $unit < 5 --restrict
+
+# Add information to the plot
+bundle Options = _(title = "Matrix A with contour lines",
+                   quiet = TRUE, xlabel = "Time dimension",
+                   ylabel = "Company")
+
+# Create a suitable matrix from the dataset
+scalar T = $pd
+scalar N = $nobs / $pd
+matrix m = {value}   # cast series as matrix
+matrix M = mshape(m, T, N)’
+heatmap(M, Options)
+```
+
+This produces:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/heatmap.png" width="30%" />
+
+
+# Modify plots
 
 ## Set a grid in the background
 Gnuplot -- the actual drawing engine in Gretl -- allows you to add a grid. Here is an example for a boxplot but it works the same way for other plots:
