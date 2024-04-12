@@ -92,7 +92,7 @@ fdensity(lwage, choice)
 
 The plot looks as:
 
-<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/double_density_plot.png" width="30%" />
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/fdensity_grouped.png" width="30%" />
 
 
 ### The manual way to produce such a graph
