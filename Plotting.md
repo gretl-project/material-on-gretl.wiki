@@ -300,6 +300,45 @@ This produces:
 
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/gridplot.png" width="30%" />
 
+## Using the `--outbuf` option
+
+It is possible to prepare an array of plot specifications for use with `gridplot` without using a [`gpbuild`](https://gretl.sourceforge.net/gretl-help/cmdref.html#gpbuild) block, as in the following example:
+
+~~~
+open data4-10 --quiet
+strings MyPlots = array(3)  # empty array of length three for storing the plot-output
+
+gnuplot ENROLL CATHOL --outbuf=MyPlots[1]
+gnuplot ENROLL INCOME --outbuf=MyPlots[2]
+gnuplot ENROLL COLLEGE --outbuf=MyPlots[3]
+
+gridplot MyPlots --cols=3 --output=display
+~~~
+
+## Some caveats
+For some plotting commands, Gretl actually does not support (as of Gretl 2024a) the `--outbuf`option. In these cases, however, you can still create a gridplot. Here follows an example using the [`panplot` command](https://gretl.sourceforge.net/gretl-help/cmdref.html#panplot):
+
+~~~
+set verbose off
+open grunfeld.gdt --quiet
+
+list L = invest value   # Variables to plot as a panelplot
+strings MyPlots = array(nelem(L))
+
+# Loop over each variable in L
+loop foreach i L
+    panplot $i --overlay --output="mytemp$i.plt"   # Store the panplot as a gnuplot file
+    MyPlots[i] = readfile("mytemp$i.plt")          # Store the content of the gnuplot file as a string
+endloop 
+
+# Use the array of gnuplot commands
+gridplot MyPlots --output=display
+~~~
+
+The resulting plot is:
+
+<img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/gridplot_panplot.png" width="30%" />
+
 
 # Heatmap
 Gretl has (currently) no built-in support for heatmaps. However, you may want to use the user-contributed package [`heatmap`](https://gretl.sourceforge.net/current_fnfiles/unzipped/heatmap.gfn). Here is an example of how it works:
