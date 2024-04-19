@@ -115,7 +115,9 @@ which returns the following table
 ## Estimation
 The following example shows how to run a simple OLS regression and how to store post-estimation information.
 ```
-open abdata.csv --quiet
+set verbose off
+
+open abdata.gdt --quiet
 
 ols ys const n w   #OPTIONAL: --robust
 
@@ -123,7 +125,45 @@ matrix coeff = $coeff  # point estimates
 matrix stderr = $stderr  # std. error
 series uhat = $uhat  # residuals
 series yhat = $yhat  # fitted values
+
+# Print values
+print coeff ~ stderr
+print ys yhat uhat --byobs --range=:5
 ```
+
+The output is:
+
+~~~
+Model 1: Pooled OLS, using 1031 observations
+Included 140 cross-sectional units
+Time-series length: minimum 7, maximum 9
+Dependent variable: ys
+
+             coefficient   std. error   t-ratio    p-value
+  --------------------------------------------------------
+  const      4.60388       0.0351033    131.2      0.0000  ***
+  n          0.00626942    0.00217539     2.882    0.0040  ***
+  w          0.00875566    0.0110959      0.7891   0.4302 
+
+Mean dependent var   4.638015   S.D. dependent var   0.093961
+Sum squared resid    9.015800   S.E. of regression   0.093650
+R-squared            0.008551   Adjusted R-squared   0.006622
+F(2, 1028)           4.433125   P-value(F)           0.012105
+Log-likelihood       980.1866   Akaike criterion    −1954.373
+Schwarz criterion   −1939.558   Hannan-Quinn        −1948.751
+rho                  0.802880   Durbin-Watson        0.305346
+
+      4.6039     0.035103 
+   0.0062694    0.0021754 
+   0.0087557     0.011096 
+
+              ys         yhat         uhat
+1:1                                       
+1:2     4.561294     4.636576     -0.07528
+1:3     4.578384     4.636651     -0.05827
+1:4     4.601245     4.636334     -0.03509
+1:5     4.610656     4.636581     -0.02592
+~~~
 
 ## Specification tests
 The  [`modtest`](https://gretl.sourceforge.net/gretl-help/cmdref.html#modtest) command provides various specification tests which can be conducted after having estimated a model. Another command is `reset` for running Ramsey's RESET test:. Here are examples:
