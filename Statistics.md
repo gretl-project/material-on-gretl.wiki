@@ -169,13 +169,46 @@ rho                  0.802880   Durbin-Watson        0.305346
 The  [`modtest`](https://gretl.sourceforge.net/gretl-help/cmdref.html#modtest) command provides various specification tests which can be conducted after having estimated a model. Another command is `reset` for running Ramsey's RESET test:. Here are examples:
 
 ```
-open abdata.csv --quiet
-ols ys const n w
+set verbose off
+open abdata.gdt --quiet
+ols ys const n w --simple
 
 modtest --normality --quiet
 modtest --white --quiet
 reset --squares-only --quiet
 ```
+
+The output is as follows:
+
+~~~
+Pooled OLS, using 1031 observations
+Included 140 cross-sectional units
+Time-series length: minimum 7, maximum 9
+Dependent variable: ys
+
+             coefficient   std. error   t-ratio    p-value
+  --------------------------------------------------------
+  const      4.60388       0.0351033    131.2      0.0000  ***
+  n          0.00626942    0.00217539     2.882    0.0040  ***
+  w          0.00875566    0.0110959      0.7891   0.4302 
+
+SSR = 9.0158, R-squared = 0.008551
+
+Test for null hypothesis of normal distribution:
+Chi-square(2) = 82.810 with p-value 0.00000
+
+White's test for heteroskedasticity
+
+Test statistic: TR^2 = 29.920521,
+with p-value = P(Chi-square(5) > 29.920521) = 0.000015
+
+RESET test for specification (squares only)
+Null hypothesis: specification is adequate
+Test statistic: F = 12.054076,
+with p-value = P(F(1,1027) > 12.0541) = 0.000538
+~~~
+
+
 
 ## Hypothesis testing
 Gretl allows you to test hypothesis in a simple manner.
