@@ -253,9 +253,19 @@ Test statistic: F(2, 1028) = 0.224807, with p-value = 0.798709
 ```
 
 # Non-parametric test for differences between variables
-This example illustrates on how to run non-parametric test to test for differences between variables. The example uses simulated series.
+This example illustrates on how to run non-parametric test to test for differences between variables. We make use of the [`difftest`](gretl.sourceforge.net/gretl-help/cmdref.html#difftest) command here.
+
+The `difftest` command supports three tests for given pairs of observations (such as weight pre- and post-treatment) for each subject:
+
+1. Sign Test ([Wikipedia](https://en.wikipedia.org/wiki/Sign_test)) -- **H0**: difference between the X and Y has zero median
+2. Wilcoxon Rank-Sum Test ([Wikipedia](https://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U_test)) -- **H0**: the two medians are equal
+3. Wilcoxon Signed-Rank Test ([Wikipedian](https://en.wikipedia.org/wiki/Wilcoxon_signed-rank_test)) -- **H0**: the median difference is zero
+
+The example uses simulated series for computing the test on differences in expected values.
 
 ```
+set verbose off
+
 ##################
 ## Non-parametric difference tests
 ##################
@@ -270,7 +280,6 @@ list L = y x			# define a list of series which can be handy
 # Stats and plot
 summary L --simple
 boxplot L --output=display
-freq y --normal --plot=display
 
 # Non-parametric difference tests
 help difftest			# see the help for information
@@ -283,6 +292,46 @@ printf "\nP-value of the Wilcoxon rank-sum test = %.2f (test-stat = %g)\n", $pva
 
 difftest y x --signed-rank   # Wilcoxon rank test
 ```
+
+The test results are:
+
+~~~
+Test for difference between y and x
+Sign Test
+
+Number of differences: n = 100
+  Number of cases with y > x: w = 0 (0.00%)
+  Under the null hypothesis of no difference, W follows B(100, 0.5)
+  Prob(W <= 0) = 7.88861e-31
+  Prob(W >= 0) = 1
+
+P-value of the Sign-test = 1.00 (test-stat = 0)
+
+Test for difference between y and x
+Wilcoxon Rank-Sum Test
+Null hypothesis: the two medians are equal
+
+  n1 = 100, n2 = 100
+  w (sum of ranks, sample 1) = 5052
+  z = (5052 - 10050) / 409.268 = -12.2121
+  P(Z < -12.2121) = 1.34012e-34
+  Two-tailed p-value = 2.68024e-34
+
+P-value of the Wilcoxon rank-sum test = 0.00 (test-stat = -12.2121)
+
+Test for difference between y and x
+Wilcoxon Signed-Rank Test
+Null hypothesis: the median difference is zero
+
+  n = 100
+  W+ = 0, W- = 5050
+  (zero differences: 0, non-zero ties: 0)
+  Expected value = 2525
+  Variance = 84587.5
+  z = -8.68005
+  P(Z < -8.68005) = 1.97796e-18
+  Two-tailed p-value = 3.95591e-18
+~~~
 
 # Parametric regression-based test for differences between categories
 This example loads the cross-sectional and well-known MROZ dataset. By means of an OLS regression employing a level dummy, we want to test whether men earn higher wages in large cities compared to small cities.
