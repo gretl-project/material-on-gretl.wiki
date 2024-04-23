@@ -260,7 +260,7 @@ This produces:
 
 
 ## Categorical scatterplots
-Suppose one of the two variables is categorical. In this case, a scatterplot might still be of interest. Jittering the values a little bit may reveal interesting patterns. This is type of plot is sometimes called "Swarmplot".
+Suppose one of the two variables is categorical. In this case, a scatterplot might still be of interest. Jittering the values a little bit may reveal interesting patterns. This is type of plot is sometimes called "Swarmplot". For details about the gnuplot options, we refer to the [gnuplot help text](http://gnuplot.info/docs_5.5/loc11700.html). 
 
 Here is an example script:
 
@@ -268,7 +268,7 @@ Here is an example script:
 open mroz87.gdt --quiet
 
 gnuplot FAMINC KL6 --fit=none --output=display \
-  { set jitter overlap 0.025;\
+  { set jitter over 0.1 spread 0.5;\
   set title "Family income by number of kids under 6";\
   set xrange[-1:];}
 ~~~
