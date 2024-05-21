@@ -300,6 +300,13 @@ This produces:
 
 <img src="https://github.com/gretl-project/material-on-gretl/blob/main/wiki/media/gridplot.png" width="30%" />
 
+You may also want to control both the width and height of the plot. This can simply be done by means of the options `--width` and `--height`, as the following example shows:
+
+```
+gridplot MyPlots --width=1000 --height=900 --output=display
+```
+
+
 ## Using the `--outbuf` option
 
 It is possible to prepare an array of plot specifications for use with `gridplot` without using a [`gpbuild`](https://gretl.sourceforge.net/gretl-help/cmdref.html#gpbuild) block, as in the following example:
