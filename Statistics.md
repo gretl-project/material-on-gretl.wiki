@@ -252,6 +252,30 @@ Restriction set
 Test statistic: F(2, 1028) = 0.224807, with p-value = 0.798709
 ```
 
+### Non-linear restrictions
+
+The Wald test is a statistical test used to assess constraints on parameters in a regression model. In this example, we demonstrate how to perform a Wald test on a nonlinear restriction using Gretl (for more details, see the help on the `restrict` command):
+
+```
+open data4-1.gdt
+ols price const sqft bedrms baths
+
+function scalar my_restr(matrix b)
+    ret = b[4] - b[2]*b[3]
+    return ret
+end function
+
+restrict
+    rfunc = my_restr
+end restrict 
+```
+
+This command yields:
+
+```
+Test statistic: chi^2(1) = 0.0400426, with p-value = 0.841397
+``` 
+
 # Non-parametric test for differences between variables
 This example illustrates on how to run non-parametric test to test for differences between variables. We make use of the [`difftest`](gretl.sourceforge.net/gretl-help/cmdref.html#difftest) command here.
 
