@@ -210,15 +210,7 @@ This produces:
 
 
 ## PairPlot package for further options
-There also exists the user-contributed package named [`PairPlot`](https://gretl.sourceforge.net/current_fnfiles/unzipped/PairPlot.gfn). It allows you to create a matrix of scatterplots for each combination of some list of series.
-
-First download the package from the Gretl package server (only once needed):
-
-```
-pkg install PairPlot
-```
-
-Now, we can use the package to create a matrix of factorized scatter plots:
+Gretl supports creating a matrix of scatterplots for each combination of some list of series. Load the package to create a matrix of factorized scatter plots:
 
 ```
 include PairPlot.gfn
